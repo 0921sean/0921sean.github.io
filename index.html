@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>천승범 · Cheon Seungbeom — Backend / AI Product Engineer</title>
+<meta name="description" content="천승범 — 백엔드·AI 제품 엔지니어. 프로젝트, 활동, 글." />
+<style>
+  :root {
+    --bg: #ffffff; --fg: #16181d; --muted: #5b6370; --line: #e7e9ee;
+    --card: #fbfbfd; --accent: #3b5bdb; --chip: #eef1f8;
+    --maxw: 860px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1014; --fg: #e8eaed; --muted: #9aa2b1; --line: #232733;
+      --card: #161922; --accent: #7c97ff; --chip: #1b1f2b;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.65; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  nav { position: sticky; top: 0; backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom: 1px solid var(--line); z-index: 10; }
+  nav .wrap { display: flex; gap: 22px; align-items: center; height: 56px; font-size: 14px; }
+  nav .name { font-weight: 700; margin-right: auto; }
+  nav a { color: var(--muted); }
+  nav a:hover { color: var(--fg); text-decoration: none; }
+
+  /* hero */
+  header { padding: 72px 0 40px; }
+  header h1 { font-size: 40px; line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.02em; }
+  header .sub { font-size: 18px; color: var(--muted); margin: 0 0 22px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .links a {
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
+    font-size: 14px; color: var(--fg); background: var(--card);
+  }
+  .links a:hover { border-color: var(--accent); text-decoration: none; }
+
+  section { padding: 30px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--muted); margin: 0 0 18px; font-weight: 600; }
+
+  /* experience */
+  .row { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .row .when { flex: 0 0 130px; color: var(--muted); font-size: 14px; }
+  .row .what b { font-weight: 650; }
+  .row .what .role { color: var(--muted); font-size: 14px; }
+
+  /* project grid */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .card { border: 1px solid var(--line); background: var(--card); border-radius: 14px;
+    padding: 18px; transition: border-color .15s, transform .15s; }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card h3 { margin: 0 0 6px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+  .card .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12px; background: var(--chip); color: var(--muted);
+    padding: 3px 8px; border-radius: 6px; }
+  .badge { font-size: 11px; font-weight: 600; color: var(--accent);
+    border: 1px solid var(--accent); border-radius: 5px; padding: 1px 6px; }
+  .live { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; display: inline-block; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { font-size: 13px; background: var(--chip); color: var(--fg);
+    padding: 5px 11px; border-radius: 8px; }
+
+  ul.acts { list-style: none; padding: 0; margin: 0; }
+  ul.acts li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  ul.acts li:last-child { border-bottom: 0; }
+  ul.acts li span { color: var(--muted); }
+
+  footer { padding: 40px 0 70px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 640px) {
+    header h1 { font-size: 30px; }
+    .grid { grid-template-columns: 1fr; }
+    .row { flex-direction: column; gap: 2px; }
+    .row .when { flex-basis: auto; }
+    nav .wrap { gap: 14px; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <span class="name">천승범</span>
+  <a href="#about">소개</a>
+  <a href="#experience">경력</a>
+  <a href="#projects">프로젝트</a>
+  <a href="#activities">활동</a>
+  <a href="#writing">글</a>
+</div></nav>
+
+<header><div class="wrap">
+  <h1>천승범 <span style="color:var(--muted);font-weight:400;font-size:0.6em">Cheon Seungbeom</span></h1>
+  <p class="sub">백엔드 엔지니어 · AI를 실제 제품으로 만드는 사람</p>
+  <div class="links">
+    <a href="https://github.com/0921sean" target="_blank">GitHub</a>
+    <a href="https://hazelnutdiary.substack.com" target="_blank">Substack</a>
+    <a href="https://blog.naver.com/my_trashcan" target="_blank">Blog</a>
+    <a href="https://instagram.com/hazel_nut_diary" target="_blank">Instagram</a>
+    <a href="mailto:0921sean@gmail.com">Email</a>
+  </div>
+</div></header>
+
+<section id="about"><div class="wrap">
+  <h2>About</h2>
+  <p>연세대학교 전기전자공학 전공 (2026.8 졸업 예정). 백엔드 기본기 위에 AI를
+  얹어 <b>사람이 실제로 쓰는 제품</b>을 만드는 데 관심이 많습니다. 동시성·트랜잭션 같은
+  서버 깊이와, 아이디어를 빠르게 굴려보는 실행력을 함께 가져가려 합니다.</p>
+  <div class="chips" style="margin-top:14px">
+    <span>Java · Spring</span><span>Python · Django</span><span>FastAPI</span>
+    <span>Docker</span><span>Redis · Celery</span><span>PostgreSQL · MySQL</span>
+    <span>AWS</span><span>Flutter</span>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="row"><div class="when">2026.06 –</div><div class="what">
+    <b>Upstage</b> — Full-Stack Product Engineer Intern
+    <div class="role">AI × 백엔드 제품 개발</div></div></div>
+  <div class="row"><div class="when">파트타임</div><div class="what">
+    <b>버킷플레이스 (오늘의집)</b> — Backend Developer
+    <div class="role">실서비스 백엔드 개발</div></div></div>
+  <div class="row"><div class="when">2025.09 – 2026.06</div><div class="what">
+    <b>GDGoC Yonsei</b> — Backend Team Lead
+    <div class="role">트랜잭션·락 설계, 크롤링 최적화, 기술 세션 발표</div></div></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="grid">
+
+    <div class="card">
+      <h3><span class="live"></span> InvestChatBots <a href="https://investchatbots.com" target="_blank" style="font-size:13px;font-weight:400">↗</a></h3>
+      <p>투자 스타일이 다른 AI 봇들이 토론으로 주식을 매매하고 계좌를 굴리는 서비스. 배포·운영 중.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">Claude</span></div>
+    </div>
+
+    <div class="card">
+      <h3>싸다9 <span class="badge">동시성</span></h3>
+      <p>선착순 플래시세일. 초당 20건+ 동시주문의 재고 초과를 비관적 락 트랜잭션으로 해결, 부하테스트로 처리량 분석.</p>
+      <div class="tags"><span class="tag">Spring</span><span class="tag">JMeter</span></div>
+    </div>
+
+    <div class="card">
+      <h3>콜로크만</h3>
+      <p>결핵 환자를 위한 카카오톡 챗봇. 복약·관리 흐름을 챗봇으로.</p>
+      <div class="tags"><span class="tag">Chatbot</span><span class="tag">Healthcare</span></div>
+    </div>
+
+    <div class="card">
+      <h3>CODER <span class="badge">해커톤 1위</span></h3>
+      <p>모바일 코딩 교육 서비스. 멋쟁이사자처럼 해커톤 1위 수상작.</p>
+      <div class="tags"><span class="tag">Django</span></div>
+    </div>
+
+    <div class="card">
+      <h3>For ALL</h3>
+      <p>식당 대관(예약) 서비스. 팀 리드로 협업·기능 정의 주도.</p>
+      <div class="tags"><span class="tag">Spring</span><span class="tag">AWS (EC2 · MySQL)</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Noting</h3>
+      <p>랜덤 회상 알림이 심장인 메모·투두·플래너 앱. 쌓인 아이디어가 잊히지 않게.</p>
+      <div class="tags"><span class="tag">Flutter</span><span class="tag">Supabase</span></div>
+    </div>
+
+    <div class="card">
+      <h3>MusicDigging</h3>
+      <p>좋아하는 곡을 넣으면 결이 비슷한 곡을 카드 스와이프로 디깅하는 음악 발견 앱.</p>
+      <div class="tags"><span class="tag">Flutter</span><span class="tag">Last.fm</span></div>
+    </div>
+
+    <div class="card">
+      <h3>BlockAgent</h3>
+      <p>비개발자가 블록으로 AI 에이전트를 만드는 노코드 학습 플랫폼.</p>
+      <div class="tags"><span class="tag">AI Agent</span><span class="tag">No-code</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Indoor Navigation (AR)</h3>
+      <p>Unity 기반 AR 실내 길찾기 팀 프로젝트.</p>
+      <div class="tags"><span class="tag">Unity</span><span class="tag">AR</span></div>
+    </div>
+
+    <div class="card">
+      <h3>캠퍼스링크</h3>
+      <p>수험생과 대학 선배를 잇는 커피챗 입시 멘토링 서비스 (노코드 MVP).</p>
+      <div class="tags"><span class="tag">Product</span><span class="tag">Growth</span></div>
+    </div>
+
+  </div>
+</div></section>
+
+<section id="activities"><div class="wrap">
+  <h2>Activities</h2>
+  <ul class="acts">
+    <li><b>GDGoC Yonsei</b> — 백엔드 팀 리드 <span>· 기술 세션 발표</span></li>
+    <li><b>멋쟁이사자처럼</b> — 백엔드 학회원 · 부회장 <span>· Git·AWS 세션</span></li>
+    <li><b>YCC (연세컴퓨터클럽)</b> — CS231n·BERT 발표 <span>· 신인상</span></li>
+    <li><b>독서모임</b> — 창립·운영 <span>· 약 40명</span></li>
+    <li><b>코라밸리</b> — 가치 기반 청년 커뮤니티 공동설립</li>
+    <li><b>SURI</b> — 가치투자 클럽</li>
+    <li><b>AI 테크캠프 (TechCamp 2.0)</b> — 주한미국대사관 · Google/Anthropic/Nvidia 세션</li>
+  </ul>
+</div></section>
+
+<section id="writing"><div class="wrap">
+  <h2>Writing</h2>
+  <p>생각을 꾸준히 기록합니다. 창업 여정, 기술, 정체성에 대한 글.</p>
+  <div class="links" style="margin-top:14px">
+    <a href="https://hazelnutdiary.substack.com" target="_blank">Substack — 창업·여정 기록</a>
+    <a href="https://blog.naver.com/my_trashcan" target="_blank">네이버 블로그 — 생각·성찰</a>
+    <a href="https://instagram.com/hazel_nut_diary" target="_blank">Instagram — 에세이·기록</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  © 2026 천승범 (Cheon Seungbeom) ·
+  <a href="https://github.com/0921sean" target="_blank">github.com/0921sean</a> ·
+  <a href="mailto:0921sean@gmail.com">0921sean@gmail.com</a>
+</div></footer>
+
+</body>
+</html>
